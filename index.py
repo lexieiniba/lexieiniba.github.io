@@ -1,0 +1,1 @@
+from chatbot.app import apps
