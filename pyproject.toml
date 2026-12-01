@@ -1,2 +1,14 @@
+[project]
+name = "portfolio-chatbot"
+version = "1.0.0"
+dependencies = [
+    "Flask",
+    "flask-cors",
+    "gunicorn",
+    "numpy",
+    "nltk",
+    "torch"
+]
+
 [tool.vercel]
 entrypoint = "chatbot.app:app"
