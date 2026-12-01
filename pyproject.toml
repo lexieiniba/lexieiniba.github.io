@@ -6,8 +6,7 @@ dependencies = [
     "flask-cors",
     "gunicorn",
     "numpy",
-    "nltk",
-    "torch"
+    "nltk"
 ]
 
 [tool.vercel]

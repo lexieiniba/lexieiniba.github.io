@@ -1,27 +1,21 @@
 import random
 import json
-import torch
+import numpy as np
 
-from chatbot.model import NeuralNet
 from chatbot.nltk_utils import tokenize, bag_of_words
 
 
-# Load the trained model
-FILE = "chatbot/data.pth"
-training_data = torch.load(FILE, weights_only=True)
+# Load the converted model weights
+with open("chatbot/model_weights.json", "r", encoding="utf-8") as file:
+    training_data = json.load(file)
 
-input_size = training_data["input_size"]
-hidden_size = training_data["hidden_size"]
-output_size = training_data["output_size"]
+layer1_weight = np.array(training_data["layer1_weight"])
+layer1_bias = np.array(training_data["layer1_bias"])
+layer2_weight = np.array(training_data["layer2_weight"])
+layer2_bias = np.array(training_data["layer2_bias"])
 
-# Get the words and intents the model learned during training
 all_words = training_data["all_words"]
 tags = training_data["tags"]
-
-# Rebuild the model and load its saved weights
-model = NeuralNet(input_size, hidden_size, output_size)
-model.load_state_dict(training_data["model_state"])
-model.eval()
 
 
 # Load the chatbot's responses
@@ -44,30 +38,31 @@ navigation = {
 
 
 def predict_class(sentence):
-
-    # Turn the message into words the model can understand
+    # Convert the message into a bag-of-words vector
     sentence_tokens = tokenize(sentence)
-    X = bag_of_words(sentence_tokens, all_words)
+    X = np.array(bag_of_words(sentence_tokens, all_words), dtype=np.float32)
 
-    # Convert the words into a tensor for the model
-    X = torch.tensor(X, dtype=torch.float32).unsqueeze(0)
+    # First linear layer followed by ReLU
+    hidden = np.dot(X, layer1_weight.T) + layer1_bias
+    hidden = np.maximum(hidden, 0)
 
-    # Get the model's prediction
-    with torch.no_grad():
-        output = model(X)
+    # Second linear layer
+    output = np.dot(hidden, layer2_weight.T) + layer2_bias
 
-    # Find the intent with the highest probability
-    probabilities = torch.softmax(output, dim=1)
-    probability, predicted_class = torch.max(probabilities, dim=1)
+    # Softmax probabilities
+    exp_output = np.exp(output - np.max(output))
+    probabilities = exp_output / np.sum(exp_output)
 
-    tag = tags[predicted_class.item()]
+    # Find the most likely intent
+    predicted_class = np.argmax(probabilities)
 
-    return tag, probability.item()
+    tag = tags[predicted_class]
+    probability = probabilities[predicted_class]
+
+    return tag, float(probability)
 
 
 def get_response(tag):
-
-    # Find a response that matches the predicted intent
     for intent in intents["intents"]:
         if intent["tag"] == tag:
             return random.choice(intent["responses"])
@@ -76,11 +71,8 @@ def get_response(tag):
 
 
 def get_chatbot_response(message):
-
-    # Figure out what the user is asking about
     tag, probability = predict_class(message)
 
-    # Only use the prediction if the model is confident enough
     if probability > 0.75:
         response = get_response(tag)
 
@@ -89,7 +81,6 @@ def get_chatbot_response(message):
             "action": navigation.get(tag)
         }
 
-        # Include contact links when the user asks about contact information
         if tag == "contact":
             result["links"] = [
                 {
@@ -108,7 +99,6 @@ def get_chatbot_response(message):
 
         return result
 
-    # Ask the user to rephrase if the model isn't confident
     return {
         "answer": "I'm sorry, I didn't quite understand that. Could you rephrase?",
         "action": None
