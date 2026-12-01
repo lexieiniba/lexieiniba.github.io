@@ -1,10 +1,10 @@
 // JavaScript is how the page behaves
 
+
+// ambient glow positioning
+
 const glow = document.querySelector(".page-glow");
 const outerFrame = document.querySelector(".outer-frame");
-
-
-// Ambient glow positioning
 
 function updateGlowPosition() {
     if (!glow || !outerFrame) return;
@@ -17,20 +17,22 @@ function updateGlowPosition() {
 window.addEventListener("resize", updateGlowPosition);
 window.addEventListener("scroll", updateGlowPosition, { passive: true });
 
-updateGlowPosition();
 
-
-
-// Stacked hero card animation
+// stacked hero card animation
 
 const heroStack = document.querySelector(".hero-stack");
 const heroCards = document.querySelectorAll(".hero-stack .stack-card");
 
+const stickyTop = 120;
+
+let heroAnimationFrame = null;
+
 function updateHeroStack() {
     if (!heroStack || heroCards.length < 2) return;
 
-    const stickyTop = 120;
     const cardHeight = heroCards[0].offsetHeight;
+
+    if (!cardHeight) return;
 
     const progressValues = Array.from(heroCards).map((card, index) => {
         if (index === 0) return 0;
@@ -45,22 +47,28 @@ function updateHeroStack() {
     });
 
     heroCards.forEach((card, index) => {
-        let totalShrink = 0;
+        let totalProgress = 0;
 
         for (let i = index + 1; i < heroCards.length; i++) {
-            totalShrink += progressValues[i] * 0.04;
+            totalProgress += progressValues[i];
         }
 
-        const scale = Math.max(0.5, 1 - totalShrink);
+        const stackDepth = Math.min(totalProgress, 3);
 
-        card.style.transform = `scale(${scale})`;
+        const stackOffset = stackDepth * 14;
+        const scale = 1 - stackDepth * 0.06;
+
+        card.style.zIndex = index + 1;
+
+        card.style.transform = `
+            translateY(${-stackOffset}px)
+            scale(${scale})
+        `;
     });
 }
 
-let heroAnimationFrame;
-
 function requestHeroUpdate() {
-    if (heroAnimationFrame) return;
+    if (heroAnimationFrame !== null) return;
 
     heroAnimationFrame = requestAnimationFrame(() => {
         updateHeroStack();
@@ -68,15 +76,55 @@ function requestHeroUpdate() {
     });
 }
 
-window.addEventListener("scroll", requestHeroUpdate, { passive: true });
+// Scroll and resize listeners
+window.addEventListener("scroll", requestHeroUpdate, {
+    passive: true
+});
+
 window.addEventListener("resize", requestHeroUpdate);
 
-updateHeroStack();
+
+// initalize after page load
+function initializeLayout() {
+    updateGlowPosition();
+    updateHeroStack();
+}
+
+// Wait for the page and its resources
+window.addEventListener("load", initializeLayout);
+
+// Recalculate when custom fonts finish loading
+if (document.fonts) {
+    document.fonts.ready.then(() => {
+        requestHeroUpdate();
+        updateGlowPosition();
+    });
+}
+
+// Recalculate when images finish loading
+document.querySelectorAll("img").forEach(image => {
+    if (!image.complete) {
+        image.addEventListener("load", requestHeroUpdate, { once: true });
+        image.addEventListener("error", requestHeroUpdate, { once: true });
+    }
+});
+
+// Watch for changes in hero card dimensions
+if (heroStack && "ResizeObserver" in window) {
+    const heroResizeObserver = new ResizeObserver(() => {
+        requestHeroUpdate();
+    });
+
+    heroCards.forEach(card => {
+        heroResizeObserver.observe(card);
+    });
+}
+
+// Initial positioning without waiting for the load event
+initializeLayout();
 
 
-
-// Chatbot
-
+// chatbot
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
 const chatMessages = document.getElementById("chat-messages");
@@ -87,16 +135,27 @@ if (chatForm) {
         event.preventDefault();
 
         const message = chatInput.value.trim();
+
         if (!message || sendButton.disabled) return;
 
         const chatInterface = document.querySelector(".chat-interface");
-        chatMessages.innerHTML = "";
-        chatInterface.classList.add("has-started");
+
+        if (chatMessages) {
+            chatMessages.innerHTML = "";
+        }
+
+        if (chatInterface) {
+            chatInterface.classList.add("has-started");
+        }
 
         const emptyState = document.getElementById("chat-empty-state");
-        if (emptyState) emptyState.remove();
+
+        if (emptyState) {
+            emptyState.remove();
+        }
 
         addMessage(message, "user-message");
+
         chatInput.value = "";
 
         sendButton.disabled = true;
@@ -105,7 +164,9 @@ if (chatForm) {
         try {
             const response = await fetch("http://127.0.0.1:5000/predict", {
                 method: "POST",
-                headers: {"Content-Type": "application/json"},
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: JSON.stringify({ message: message })
             });
 
@@ -114,6 +175,7 @@ if (chatForm) {
             }
 
             const data = await response.json();
+
             console.log("Full response:", JSON.stringify(data, null, 2));
 
             await new Promise(resolve => setTimeout(resolve, 700));
@@ -149,30 +211,33 @@ if (chatForm) {
 }
 
 
-
-// Add a chat message
+// add chat message
 
 function addMessage(message, className) {
     const messageElement = document.createElement("div");
+
     messageElement.classList.add("message", className);
 
     const paragraph = document.createElement("p");
+
     paragraph.textContent = message;
 
     messageElement.appendChild(paragraph);
-    chatMessages.appendChild(messageElement);
 
-    chatMessages.scrollTo({
-        top: chatMessages.scrollHeight,
-        behavior: "smooth"
-    });
+    if (chatMessages) {
+        chatMessages.appendChild(messageElement);
+
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: "smooth"
+        });
+    }
 
     return messageElement;
 }
 
 
-
-// Display project cards
+// display project cards
 
 async function showProjectCard(action) {
     if (action !== "projects") return;
@@ -187,7 +252,11 @@ async function showProjectCard(action) {
         const html = await response.text();
 
         const parser = new DOMParser();
-        const documentCopy = parser.parseFromString(html, "text/html");
+
+        const documentCopy = parser.parseFromString(
+            html,
+            "text/html"
+        );
 
         const projectGrid = documentCopy.querySelector(".project-grid");
 
@@ -196,6 +265,7 @@ async function showProjectCard(action) {
         }
 
         const projectContainer = document.createElement("div");
+
         projectContainer.classList.add(
             "message",
             "bot-message",
@@ -203,6 +273,7 @@ async function showProjectCard(action) {
         );
 
         projectContainer.appendChild(projectGrid.cloneNode(true));
+
         chatMessages.appendChild(projectContainer);
 
         chatMessages.scrollTo({
@@ -217,10 +288,11 @@ async function showProjectCard(action) {
 
 
 
-// Add contact links beside the chatbot response
+// Add contact links
 
 function addContactLinks(messageElement) {
     const navBar = document.createElement("span");
+
     navBar.classList.add("nav-bar");
 
     navBar.style.display = "inline-flex";
@@ -229,6 +301,7 @@ function addContactLinks(messageElement) {
     navBar.style.verticalAlign = "middle";
 
     const linkContainer = document.createElement("div");
+
     linkContainer.classList.add("contact-pill");
 
     linkContainer.style.width = "fit-content";
@@ -256,7 +329,7 @@ function addContactLinks(messageElement) {
             </svg>
         </a>
 
-        <a href="YOUR_LINKEDIN_URL"
+        <a href="https://www.linkedin.com/in/lexie-iniba-26346b412/"
             target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -270,10 +343,15 @@ function addContactLinks(messageElement) {
     navBar.appendChild(linkContainer);
 
     const paragraph = messageElement.querySelector("p");
-    paragraph.appendChild(navBar);
 
-    chatMessages.scrollTo({
-        top: chatMessages.scrollHeight,
-        behavior: "smooth"
-    });
+    if (paragraph) {
+        paragraph.appendChild(navBar);
+    }
+
+    if (chatMessages) {
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: "smooth"
+        });
+    }
 }
