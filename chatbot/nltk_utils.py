@@ -8,7 +8,7 @@ stemmer = PorterStemmer()
 
 def tokenize(sentence):
     # Break a sentence into individual words
-    return nltk.word_tokenize(sentence)
+    return nltk.word_tokenize(sentence, preserve_line=True)
 
 def stem(word):
     # Converts word to their root form
