@@ -2,3 +2,8 @@
 Thumbs.db
 .idea/
 .vscode/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,263 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Hey there",
+        "Hi there",
+        "Hello there",
+        "How are you?",
+        "What's up?",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Nice to meet you",
+        "Is anyone there?",
+        "Can we chat?",
+        "I'd like to learn more about you"
+      ],
+      "responses": [
+        "Hey! Welcome to my portfolio. I'm Lexie. Feel free to ask me about my background, projects, technical skills, or experience.",
+        "Hi there! Thanks for stopping by. Want to explore what I've been building?",
+        "Hello! I'm happy to share more about my projects and experience. What are you curious about?"
+      ]
+    },
+    {
+      "tag": "about",
+      "patterns": [
+        "Who are you?",
+        "Tell me about yourself",
+        "Introduce yourself",
+        "What do you do?",
+        "What's your background?",
+        "Tell me about your background",
+        "Where do you go to school?",
+        "What university do you attend?",
+        "What are you studying?",
+        "What's your major?",
+        "What is your degree?",
+        "Are you a student?",
+        "What year are you in college?",
+        "Why did you choose computer engineering?",
+        "What are your interests?",
+        "What are you passionate about?"
+      ],
+      "responses": [
+        "I'm Lexie Iniba, a sophomore studying Computer Engineering at the University of Hawaiʻi at Mānoa. I'm interested in software development, problem-solving, and building technology that brings together technical functionality and thoughtful design.",
+        "I'm currently studying Computer Engineering at UH Mānoa. I enjoy learning new technologies by applying them to projects, from working with data and backend systems to building interactive web experiences."
+      ]
+    },
+    {
+      "tag": "projects",
+      "patterns": [
+        "What projects have you built?",
+        "Tell me about your projects",
+        "Show me your work",
+        "What have you developed?",
+        "What have you been building?",
+        "What are you currently working on?",
+        "What personal projects do you have?",
+        "Can I see your portfolio projects?",
+        "What is your favorite project?",
+        "What projects are you most proud of?",
+        "Have you built anything with Python?",
+        "What kind of applications have you made?",
+        "Can you walk me through your projects?"
+      ],
+      "responses": [
+        "I've been developing several projects that let me explore different areas of software engineering. My main projects include an F1 telemetry dashboard built with Python and FastAPI, an NLP-based portfolio chatbot using PyTorch and Flask, and my personal portfolio website built with HTML, CSS, and JavaScript. Each project has helped me develop a different set of technical skills."
+      ]
+    },
+    {
+      "tag": "f1_dashboard",
+      "patterns": [
+        "Tell me about your F1 dashboard",
+        "What is your telemetry dashboard?",
+        "How does your F1 project work?",
+        "What does your Formula 1 project do?",
+        "How did you build the F1 dashboard?",
+        "What technologies did you use for the F1 project?",
+        "What data does your dashboard display?",
+        "Where does the telemetry data come from?",
+        "How do you collect F1 data?",
+        "Does your dashboard use an API?",
+        "What is OpenF1?",
+        "How do you handle telemetry data?",
+        "How does the backend work?",
+        "How do you display driver telemetry?",
+        "What was challenging about the F1 dashboard?"
+      ],
+      "responses": [
+        "My F1 Telemetry Dashboard is a data-driven web application built with Python, FastAPI, and JavaScript. It uses the OpenF1 API to obtain Formula 1 session and telemetry data. I built a data preparation and caching workflow so the dashboard can serve previously collected data without depending on live API requests every time someone visits. The interface displays driver information, circuit layouts, telemetry, lap data, and race results.",
+        "The F1 dashboard combines a Python backend with an interactive JavaScript frontend. One of the main engineering decisions was to prepare and cache data for completed races instead of repeatedly requesting large amounts of telemetry at runtime. This makes the application more practical to deploy and use."
+      ]
+    },
+    {
+      "tag": "f1_technical",
+      "patterns": [
+        "How much data does your F1 dashboard contain?",
+        "How many races does your dashboard support?",
+        "How many races have you cached?",
+        "How large is the dataset?",
+        "How do you optimize performance?",
+        "How do you reduce API requests?",
+        "Why did you implement caching?",
+        "How do you handle API rate limits?",
+        "Does the dashboard work without live data?",
+        "How is your data stored?",
+        "What did you do to improve loading times?",
+        "How did you prepare the telemetry data?"
+      ],
+      "responses": [
+        "I prepared data for the five most recent completed races and bundled approximately 14.07 MB of compressed data with the project. The data is stored in compressed JSON files and loaded through the backend's caching and data-loading workflow. This reduces runtime dependence on OpenF1 requests and helps avoid API rate limits."
+      ]
+    },
+    {
+      "tag": "chatbot",
+      "patterns": [
+        "Tell me about your chatbot",
+        "How did you build this chatbot?",
+        "What powers this assistant?",
+        "Is this an AI chatbot?",
+        "What is your NLP project?",
+        "What technologies did you use for the chatbot?",
+        "How does your chatbot work?",
+        "Did you train your own model?",
+        "What machine learning libraries have you used?",
+        "What is PyTorch used for in your chatbot?",
+        "What is NLTK?",
+        "How does the chatbot understand questions?",
+        "Does your chatbot use an API?",
+        "What was challenging about building the chatbot?"
+      ],
+      "responses": [
+        "I built this portfolio chatbot as an introduction to natural language processing and machine learning. It uses a PyTorch neural network to classify user messages into predefined intent categories. NLTK helps process text, while a Flask API connects the trained model to the website's JavaScript frontend. Based on the predicted intent, the chatbot returns a relevant response.",
+        "The chatbot has a Python backend and a browser-based frontend. I used PyTorch to train an intent-classification model and Flask to expose its predictions through an API. Rather than generating completely new responses like a large language model, it identifies the intent behind a question and selects an appropriate response."
+      ]
+    },
+    {
+      "tag": "eightbit",
+      "patterns": [
+        "Tell me about 8bit",
+        "What is 8bit?",
+        "Are you in any engineering clubs?",
+        "What extracurricular activities are you involved in?",
+        "Are you part of a software engineering organization?",
+        "What do you do outside of class?",
+        "Do you work with other developers?",
+        "Have you contributed to a team project?",
+        "What is your role in 8bit?",
+        "What kind of applications does 8bit build?",
+        "Have you worked on production software?",
+        "What have you learned from 8bit?"
+      ],
+      "responses": [
+        "I'm a member of 8bit, a full-stack software engineering club at the University of Hawaiʻi at Mānoa. The club collaborates on production web applications for university and local clients. Through this experience, I've been getting exposure to collaborative development workflows, existing codebases, and contributing to software projects as part of a team."
+      ]
+    },
+    {
+      "tag": "technical_contributions",
+      "patterns": [
+        "What have you contributed to 8bit?",
+        "What are you working on in 8bit?",
+        "Have you worked on any issues?",
+        "Have you submitted a pull request?",
+        "What is your open source experience?",
+        "Have you worked with Docker?",
+        "What did you do with Docker?",
+        "Have you worked with an existing codebase?",
+        "How do you collaborate with developers?",
+        "Have you fixed bugs in a team project?",
+        "What engineering practices have you learned?"
+      ],
+      "responses": [
+        "As part of 8bit, I've been getting hands-on experience navigating an existing software project and working through development issues. One area I've been exploring is Docker configuration, including identifying an outdated Node.js runtime in the project's development setup. I'm continuing to build experience with collaborative development and contributing changes through the team's workflow."
+      ]
+    },
+    {
+      "tag": "skills",
+      "patterns": [
+        "What are your technical skills?",
+        "What programming languages do you know?",
+        "What technologies do you use?",
+        "What tools are you familiar with?",
+        "What can you code in?",
+        "Do you know Python?",
+        "Do you know JavaScript?",
+        "Do you know HTML and CSS?",
+        "What is your tech stack?",
+        "What frameworks have you used?",
+        "What backend technologies do you know?",
+        "What frontend technologies do you know?",
+        "What machine learning tools have you used?",
+        "What programming experience do you have?",
+        "What technical skills are you developing?"
+      ],
+      "responses": [
+        "My programming experience includes Python, JavaScript, HTML, and CSS. I've also worked with FastAPI, Flask, PyTorch, and NLTK. Through my projects, I've explored backend development, API integration, data processing, frontend development, and introductory machine learning."
+      ]
+    },
+    {
+      "tag": "experience",
+      "patterns": [
+        "Do you have professional experience?",
+        "Where have you worked?",
+        "Tell me about your experience",
+        "Have you worked on real-world projects?",
+        "Have you worked with clients?",
+        "Have you worked on a development team?",
+        "What experience do you have outside school?",
+        "What organizations are you involved in?",
+        "Have you collaborated with other engineers?",
+        "What practical experience do you have?",
+        "Have you built production applications?"
+      ],
+      "responses": [
+        "I'm building my software engineering experience through personal projects and my involvement in 8bit at UH Mānoa. My personal projects have given me experience developing full-stack applications, working with APIs, processing data, and experimenting with machine learning. Through 8bit, I'm gaining experience collaborating on software intended for real university and local clients."
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "How can I contact you?",
+        "What's your email?",
+        "Where can I reach you?",
+        "How do I get in touch?",
+        "Can I contact you?",
+        "How can I connect with you?",
+        "Where can I find your contact information?",
+        "Can I send you an email?",
+        "Are you available to collaborate?",
+        "How can I reach out about opportunities?",
+        "Where is your contact page?"
+      ],
+      "responses": [
+        "You can reach me through email, GitHub, or LinkedIn! I've included the links below."
+    ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Talk to you later",
+        "That's all",
+        "I'm done",
+        "Have a good day",
+        "See you",
+        "Thanks, bye",
+        "Thanks for your help",
+        "It was nice talking to you"
+      ],
+      "responses": [
+        "Thanks for stopping by! Have a great day.",
+        "Goodbye! Thanks for taking the time to explore my portfolio.",
+        "It was nice chatting with you. Feel free to explore the rest of my projects!"
+      ]
+    }
+  ]
+}
