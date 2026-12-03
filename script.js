@@ -18,6 +18,25 @@ window.addEventListener("resize", updateGlowPosition);
 window.addEventListener("scroll", updateGlowPosition, { passive: true });
 
 
+// Show navbar after scrolling past the introduction
+const navbar = document.querySelector(".nav-bar");
+const intro = document.querySelector("#intro");
+
+if (navbar && document.body.classList.contains("chat-page")) {
+    // Always show navbar on the chat page
+    navbar.classList.add("nav-visible");
+} else if (navbar && intro) {
+    const observer = new IntersectionObserver(([entry]) => {
+        navbar.classList.toggle("nav-visible", !entry.isIntersecting);
+    });
+
+    observer.observe(intro);
+
+    window.addEventListener("scroll", () => {
+        navbar.classList.toggle("nav-visible", window.scrollY > 150);
+    }, { passive: true });
+}
+
 // stacked hero card animation
 
 const heroStack = document.querySelector(".hero-stack");
@@ -73,6 +92,31 @@ function requestHeroUpdate() {
     heroAnimationFrame = requestAnimationFrame(() => {
         updateHeroStack();
         heroAnimationFrame = null;
+    });
+}
+
+// project card scroll reveal animation
+
+// project card scroll reveal animation
+
+const projectCards = document.querySelectorAll("#projects .project-card");
+
+if (projectCards.length) {
+    const projectObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            } else {
+                entry.target.classList.remove("visible");
+            }
+        });
+    }, {
+        threshold: 0,
+        rootMargin: "-50px 0px -50px 0px"
+    });
+
+    projectCards.forEach((card) => {
+        projectObserver.observe(card);
     });
 }
 
@@ -178,14 +222,18 @@ if (chatForm) {
 
             console.log("Full response:", JSON.stringify(data, null, 2));
 
-            await new Promise(resolve => setTimeout(resolve, 700));
+            const typingIndicator = showTypingIndicator();
 
-            const botMessage = addMessage(
-                typeof data.answer === "string"
-                    ? data.answer
-                    : "I'm sorry, something went wrong with my response.",
-                "bot-message"
-            );
+                await new Promise(resolve => setTimeout(resolve, 600));
+
+                typingIndicator.remove();
+
+                const botMessage = await typeMessage(
+                    typeof data.answer === "string"
+                        ? data.answer
+                        : "I'm sorry, something went wrong with my response.",
+                    "bot-message"
+                );
 
             if (data.action) {
                 showProjectCard(data.action);
@@ -236,9 +284,53 @@ function addMessage(message, className) {
     return messageElement;
 }
 
+// Typing effect for chatbot responses
+async function typeMessage(message, className) {
+    const messageElement = document.createElement("div");
+    messageElement.classList.add("message", className);
 
-// display project cards
+    const paragraph = document.createElement("p");
+    messageElement.appendChild(paragraph);
 
+    chatMessages.appendChild(messageElement);
+
+    for (let i = 0; i < message.length; i++) {
+        paragraph.textContent += message[i];
+
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: "auto"
+        });
+
+        await new Promise(resolve => setTimeout(resolve, 18));
+    }
+
+    return messageElement;
+}
+
+function showTypingIndicator() {
+    const indicator = document.createElement("div");
+    indicator.classList.add("message", "bot-message", "typing-indicator");
+
+    indicator.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+    `;
+
+    chatMessages.appendChild(indicator);
+
+    chatMessages.scrollTo({
+        top: chatMessages.scrollHeight,
+        behavior: "smooth"
+    });
+
+    return indicator;
+}
+
+
+
+// Display project cards in the chatbot
 async function showProjectCard(action) {
     if (action !== "projects") return;
 
@@ -250,7 +342,6 @@ async function showProjectCard(action) {
         }
 
         const html = await response.text();
-
         const parser = new DOMParser();
 
         const documentCopy = parser.parseFromString(
@@ -258,10 +349,13 @@ async function showProjectCard(action) {
             "text/html"
         );
 
-        const projectGrid = documentCopy.querySelector(".project-grid");
+        // Clone the entire showcase section to preserve its structure
+        const showcaseSection = documentCopy.querySelector(
+            ".showcase-section"
+        );
 
-        if (!projectGrid) {
-            throw new Error("Project grid not found");
+        if (!showcaseSection) {
+            throw new Error("Project showcase section not found");
         }
 
         const projectContainer = document.createElement("div");
@@ -272,19 +366,23 @@ async function showProjectCard(action) {
             "chat-project-grid"
         );
 
-        projectContainer.appendChild(projectGrid.cloneNode(true));
+        const clonedSection = showcaseSection.cloneNode(true);
 
-        chatMessages.appendChild(projectContainer);
-
-        chatMessages.scrollTo({
-            top: chatMessages.scrollHeight,
-            behavior: "smooth"
+        // Make sure cloned cards are visible
+        clonedSection.querySelectorAll(".project-card").forEach(card => {
+            card.classList.add("visible");
+            card.style.opacity = "1";
+            card.style.transform = "none";
         });
+
+        projectContainer.appendChild(clonedSection);
+        chatMessages.appendChild(projectContainer);
 
     } catch (error) {
         console.error("Project grid error:", error);
     }
 }
+
 
 
 

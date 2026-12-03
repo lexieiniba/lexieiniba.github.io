@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <meta name="description" content="Lexie Iniba — Computer Engineering student and developer at the University of Hawaiʻi at Mānoa." />
+
     <title>Lexie Iniba | Portfolio</title>
 
     <link rel="stylesheet" href="style.css" />
@@ -17,10 +19,12 @@
 
     <div class="container">
 
+        <!-- Navigation -->
         <header class="nav-bar">
             <a href="index.html" class="my-button">Lexie Iniba</a>
 
             <div class="contact-pill">
+
                 <a href="mailto:lexieiniba@gmail.com" aria-label="Email me">
                     <svg xmlns="http://www.w3.org/2000/svg"
                         width="18" height="18" viewBox="0 0 24 24"
@@ -51,80 +55,59 @@
                         <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.5H4.96V9h2.97v9.5ZM6.45 7.7a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19 18.5h-2.96v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.78V9h2.84v1.3h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.54 1.97 3.54 4.53v5.2Z"/>
                     </svg>
                 </a>
+
             </div>
         </header>
 
         <main>
 
-            <section class="outer-frame">
+            <!-- Full-screen Introduction -->
+            <section class="intro-section" id="intro">
 
-                <section class="name-hero">
-                    <div class="name-hero-content">
+                <div class="intro-content">
 
-                        <p class="hero-eyebrow">SOPHOMORE COMPUTER ENGINEERING STUDENT · UH MĀNOA</p>
+                    <span class="intro-label">
+                        COMPUTER ENGINEERING STUDENT
+                    </span>
 
-                        <h1 class="animated-name">
-                            <span>L</span><span>E</span><span>X</span><span>I</span><span>E</span>
-                            <span class="name-space"></span>
-                            <span>I</span><span>N</span><span>I</span><span>B</span><span>A</span>
-                        </h1>
+                    <h1>Hi, I'm Lexie.</h1>
+
+                    <p class="intro-description">
+                        I build things for the web, explore new technologies,
+                        and enjoy turning ideas into useful products.
+                        Currently studying Computer Engineering at the
+                        University of Hawaiʻi at Mānoa.
+                    </p>
+
+                    <div class="intro-links">
+
+                        <a href="#projects">
+                            Work <span>↗</span>
+                        </a>
+
+                        <a href="https://github.com/lexieiniba"
+                            target="_blank" rel="noopener noreferrer">
+                            GitHub <span>↗</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/lexie-iniba-26346b412/"
+                            target="_blank" rel="noopener noreferrer">
+                            LinkedIn <span>↗</span>
+                        </a>
+
+                        <a href="mailto:lexieiniba@gmail.com">
+                            Email <span>↗</span>
+                        </a>
 
                     </div>
-                </section>
-
-                <div class="hero-stack">
-
-                    <!-- Introduction -->
-                    <article class="stack-card hero-panel">
-                        <div class="hero-panel-content">
-                            <h2>I love to build.</h2>
-
-                            <p>
-                                From data-driven tools to interactive experiences. I'm drawn to turning curiosity into projects, ideas into prototypes, and problems into things worth building.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- Currently learning -->
-                    <article class="stack-card hero-panel">
-                        <div class="hero-panel-content">
-                            <h2>Building what's next.</h2>
-
-                            <p>
-                                As a Computer Engineering sophomore, I'm exploring how software, hardware, and emerging technologies come together to solve problems and make a tangible difference
-                            </p>
-
-                            <div class="project-card-tags">
-                                <span>Python</span>
-                                <span>JavaScript</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>FastAPI</span>
-                                <span>Flask</span>
-                                <span>PyTorch</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- What's next -->
-                    <article class="stack-card hero-panel">
-                        <div class="hero-panel-content">
-                            <h2>My favorite project is the next one.</h2>
-
-                            <p>
-                                I enjoy taking on unfamiliar problems, exploring different
-                                approaches, and seeing what I can create.
-                       
-                                Here's a look at what I've been building so far
-                            </p>
-                        </div>
-                    </article>
 
                 </div>
 
+
+
             </section>
 
-            <!-- Projects -->
+                        <!-- Projects -->
             <section class="showcase-section" id="projects">
 
                 <div class="project-grid">
@@ -138,18 +121,16 @@
                         id="f1-project"
                         data-project="f1"
                     >
-                        <img
-                            class="project-card-image"
-                            src="images/F1 Telemetry Dashboard.png"
-                            alt="Screenshot of the F1 telemetry dashboard"
-                        />
+                        <div class="project-preview">
+                            <img
+                                src="images/F1 Telemetry Dashboard.png"
+                                alt="F1 telemetry dashboard interface"
+                                class="project-preview-image"
+                            />
+                        </div>
 
-                        <div class="project-card-content">
+                        <div class="project-info">
                             <h3>F1 Telemetry Dashboard</h3>
-
-                            <p>
-                                Interactive Formula 1 race data visualization.
-                            </p>
 
                             <div class="project-card-tags">
                                 <span>Python</span>
@@ -157,6 +138,10 @@
                                 <span>JavaScript</span>
                             </div>
                         </div>
+
+                        <p class="project-description">
+                            Interactive Formula 1 race data visualization.
+                        </p>
                     </a>
 
                     <!-- NLP Portfolio Assistant -->
@@ -168,19 +153,16 @@
                         id="chatbot-project"
                         data-project="chatbot"
                     >
-                        <img
-                            src="images/chatbot.png"
-                            alt="NLP Portfolio Assistant chatbot interface"
-                            class="chatbot-image"
-                        />
+                        <div class="project-preview">
+                            <img
+                                src="images/chatbot.png"
+                                alt="NLP Portfolio Assistant chatbot interface"
+                                class="project-preview-image"
+                            />
+                        </div>
 
-                        <div class="project-card-content">
+                        <div class="project-info">
                             <h3>NLP Portfolio Assistant</h3>
-
-                            <p>
-                                A machine-learning chatbot that answers questions
-                                about my work.
-                            </p>
 
                             <div class="project-card-tags">
                                 <span>Python</span>
@@ -189,6 +171,10 @@
                                 <span>Flask</span>
                             </div>
                         </div>
+
+                        <p class="project-description">
+                            A machine-learning chatbot that answers questions about my work.
+                        </p>
                     </a>
 
                     <!-- Open Source -->
@@ -196,54 +182,85 @@
                         class="project-card"
                         id="experience"
                         data-project="opensource"
-                        style="background: #555047;"
                     >
-                        <div class="project-card-content">
-                            <h3>Open Source</h3>
+                        <div class="project-preview project-preview-opensource">
+                            <span class="opensource-mark">8bit</span>
+                            <span class="opensource-caption">OPEN SOURCE CONTRIBUTIONS</span>
+                        </div>
 
-                            <p>
-                                Collaborating on software projects with other
-                                developers.
-                            </p>
+                        <div class="project-info">
+                            <h3>Open Source</h3>
 
                             <div class="project-card-tags">
                                 <span>Git</span>
                                 <span>JavaScript</span>
-                                <span>Web Development</span>
+                                <span>Django</span>
                             </div>
                         </div>
+
+                        <p class="project-description">
+                            Contributing to production software projects with other developers through 8bit.
+                        </p>
                     </article>
 
                 </div>
+
             </section>
 
         </main>
+
     </div>
 
     <script src="script.js"></script>
 
-    <svg width="0" height="0" aria-hidden="true">
-        <filter id="liquid-lens">
-            <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.008"
-                numOctaves="2"
-                result="noise"
-            />
-
-            <feDisplacementMap
-                in="SourceGraphic"
-                in2="noise"
-                scale="60"
-                xChannelSelector="R"
-                yChannelSelector="G"
-            />
-        </filter>
-    </svg>
-
-    <a href="chat.html" class="chatbot-button" aria-label="Open portfolio chatbot">
+    <!-- Floating Chatbot Button -->
+    <a href="chat.html"
+        class="chatbot-button"
+        aria-label="Open portfolio chatbot">
         <span>✦</span>
     </a>
+
+    <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm";
+
+    // Intro animation
+    const introElements = [
+        ".intro-label",
+        ".intro-content h1",
+        ".intro-description",
+        ".intro-links"
+    ];
+
+    const intro = introElements
+        .map(selector => document.querySelector(selector))
+        .filter(Boolean);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        animate(
+            intro,
+            { opacity: [0, 1], y: [20, 0] },
+            {
+                duration: 0.8,
+                delay: stagger(0.15),
+                ease: "easeOut"
+            }
+        );
+
+        // Project card scroll reveals
+        document.querySelectorAll(".project-card").forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(24px)";
+        });
+
+        inView(".project-card", (element) => {
+            animate(
+                element,
+                { opacity: 1, y: 0 },
+                { duration: 0.7, ease: "easeOut" }
+            );
+        });
+    }
+</script>
 
 </body>
 </html>
