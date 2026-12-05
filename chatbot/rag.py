@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -10,7 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 BASE_DIR = Path(__file__).resolve().parent
 VECTOR_STORE_PATH = BASE_DIR /"vectorStore" / "faiss_index"
 
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 load_dotenv(BASE_DIR / ".env")
 
@@ -19,9 +19,15 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY not found in .env")
 
-# Load embedding model
-embeddings = HuggingFaceEmbeddings(
-    model_name=EMBEDDING_MODEL
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("GEMINI_API_KEY not found in .env")
+
+# Initialize Gemini embeddings
+embeddings = GoogleGenerativeAIEmbeddings(
+    model=EMBEDDING_MODEL,
+    google_api_key=GEMINI_API_KEY
 )
 
 # Load FAISS vector database
@@ -62,10 +68,10 @@ def get_category(question):
             "nlp assistant"
         ],
         "profile": [
-            "about Lexie",
-            "who is Lexie",
+            "about lexie",
+            "who is lexie",
             "computer engineering",
-            "skills"
+            "skills",
             "education",
             "degree",
             "university",

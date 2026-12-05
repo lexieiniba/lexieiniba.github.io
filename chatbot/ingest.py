@@ -1,8 +1,10 @@
 from pathlib import Path
+import os
 
+from dotenv import load_dotenv
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 
 
@@ -11,8 +13,16 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 VECTOR_STORE_PATH = BASE_DIR / "vectorStore" / "faiss_index"
 
+# Load environment variables
+load_dotenv(BASE_DIR / ".env")
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("GEMINI_API_KEY not found in .env")
+
 # Embedding model
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 # Knowledge sources
 MARKDOWN_FILES = [
@@ -23,11 +33,9 @@ MARKDOWN_FILES = [
 ]
 
 
-
 def load_documents():
     documents = []
 
-    # Load Markdown documents
     category_map = {
         "profile.md": "profile",
         "f1_dashboard.md": "f1",
@@ -62,7 +70,6 @@ def load_documents():
     return documents
 
 
-
 def ingest_documents():
 
     # Load source documents
@@ -80,11 +87,12 @@ def ingest_documents():
 
     print(f"Created {len(chunks)} chunks.")
 
-    # Generate embeddings
-    print("\nGenerating embeddings...")
+    # Generate Gemini embeddings
+    print("\nGenerating Gemini embeddings...")
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model=EMBEDDING_MODEL,
+        google_api_key=GEMINI_API_KEY
     )
 
     # Create FAISS vector store

@@ -38,8 +38,8 @@ The chatbot now uses Retrieval-Augmented Generation to retrieve relevant informa
 - Uses configurable chunk sizes and overlapping text to preserve context.
 
 ### Embeddings
-- Uses Hugging Face sentence-transformers.
-- Embedding model: all-MiniLM-L6-v2.
+- Uses Google's Gemini embedding API through LangChain.
+- Embedding model: gemini-embedding-001.
 - Converts text chunks into numerical vectors.
 
 ### Vector Database
@@ -74,11 +74,12 @@ The chatbot now uses Retrieval-Augmented Generation to retrieve relevant informa
 ## Current Project Status
 - Original intent-classification chatbot implemented.
 - Markdown ingestion implemented.
-- Hugging Face embeddings integrated.
-- FAISS vector store created and tested.
+- Gemini embeddings integrated.
+- FAISS vector store created and tested with Gemini embeddings
 - Retrieval tested with multiple questions.
 - Groq generation integrated and tested.
 - Flask REST API integrated with the RAG pipeline.
 - Frontend connected to the RAG backend.
-- Navigation actions being integrated and tested.
+- Navigation actions integrated.
+- Private academic information protected by a response guard.
 - Knowledge base continues to be refined.

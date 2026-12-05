@@ -1,19 +1,22 @@
 from pathlib import Path
 
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from dotenv import load_dotenv
+import os
 from langchain_community.vectorstores import FAISS
 
 
 BASE_DIR = Path(__file__).resolve().parent
 VECTOR_STORE_PATH = BASE_DIR / "vectorStore" / "faiss_index"
-
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 def test_retrieval():
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
+    load_dotenv(BASE_DIR / ".env")
+
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model=EMBEDDING_MODEL,
+        google_api_key=os.getenv("GEMINI_API_KEY")
     )
 
     vector_store = FAISS.load_local(
