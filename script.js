@@ -202,7 +202,7 @@ if (chatForm && chatInput && sendButton && chatMessages) {
         sendButton.classList.add("is-loading");
 
         try {
-            const response = await fetch("https://lexieiniba-github-io.vercel.app/predict", {
+            const response = await fetch("https://lexie-portfolio-chatbot-api.onrender.com/predict", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
