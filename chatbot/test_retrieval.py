@@ -28,9 +28,7 @@ def test_retrieval():
     )
 
     questions = [
-    "What automated Django smoke tests is Lexie developing?",
-    "What CI checks does Lexie contribute to at 8bit?",
-    "How does Lexie help catch regressions before code is merged?"
+    "What Node.js upgrades has Lexie completed at 8bit?"
 ]
 
     for question in questions:

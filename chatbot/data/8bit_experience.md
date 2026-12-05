@@ -1,4 +1,3 @@
-
 # 8bit - Software Engineering Experience
 
 ## Organization
@@ -9,6 +8,34 @@ for university and local clients.
 ## Role
 Software Engineer
 
+## Current Development Work: Django CI Smoke Tests
+
+Lexie is currently developing automated smoke tests for Django views and URL routes using Django's test client.
+
+These tests are designed to run as part of the continuous integration (CI) workflow and catch regressions before code is merged.
+
+The tests cover:
+- HTTP response status codes and expected templates.
+- Valid and missing event slugs.
+- Valid and missing SIG slugs.
+- View context data and JSON serializability.
+- Upcoming-event date filtering.
+- President-related view behavior.
+
+The goal is to improve application reliability and catch routing, URL, and view context errors.
+
+**Status:** This work is currently in development and should not be described as fully completed.
+
+## Completed Technical Contribution: Node.js Upgrade
+
+Lexie completed a Node.js version upgrade as part
+of her software engineering work at 8bit.
+
+- Upgraded Node.js from version 18 to version 26 for the acmmanoa-site
+  repository.
+- This contribution is separate from her current
+  Django CI smoke-test development.
+
 ## Team Collaboration
 - Collaborates with a 32-member engineering team.
 - Uses GitHub branches and pull requests.
@@ -16,35 +43,6 @@ Software Engineer
 - Completed workshops covering DevOps, backend
   development, databases, frontend development, and Git.
 
-## Technical Contributions
-
-### Django CI Smoke Tests
-
-Lexie is currently developing automated Django
-view and URL smoke tests for the 8bit website.
-
-These tests are designed to run as part of the
-continuous integration (CI) workflow and catch
-regressions before code is merged.
-
-The tests use Django's test client to validate:
-- HTTP response status codes.
-- Expected templates.
-- Valid and missing event slugs.
-- Valid and missing SIG slugs.
-- View context data.
-- JSON serializability.
-- Upcoming-event date filtering.
-- President handling.
-
-The goal is to improve application reliability
-and catch routing, URL, and view context errors.
-
-### Node.js Upgrade
-
-- Upgraded Node.js from version 18 to version 26.
-- Updated Node.js versions in both Dockerfiles.
-- Worked on the acmmanoa-site repository.
 
 ## Technologies
 - Python

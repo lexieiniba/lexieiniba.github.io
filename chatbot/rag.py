@@ -32,9 +32,76 @@ vector_store = FAISS.load_local(
 )
 
 # Create retriever
-retriever = vector_store.as_retriever(
-    search_kwargs={"k": 5}
-)
+
+def get_category(question):
+    question = question.lower()
+
+    category_keywords = {
+        "8bit": [
+            "8bit",
+            "eightbit",
+            "acmmanoa",
+            "django smoke",
+            "smoke test",
+            "node.js upgrade",
+            "node js upgrade",
+            "dockerfile"
+        ],
+        "f1": [
+            "f1",
+            "formula 1",
+            "openf1",
+            "telemetry dashboard"
+        ],
+        "chatbot": [
+            "chatbot",
+            "rag",
+            "retrieval augmented",
+            "faiss",
+            "embeddings",
+            "groq",
+            "nlp assistant"
+        ],
+        "profile": [
+            "education",
+            "gpa",
+            "degree",
+            "university",
+            "academic background"
+        ],
+        "resume": [
+            "resume",
+            "cv"
+        ]
+    }
+
+    for category, keywords in category_keywords.items():
+        if any(keyword in question for keyword in keywords):
+            return category
+
+    return None
+
+
+def get_retriever(question):
+    category = get_category(question)
+
+    if category:
+        print(f"\nRetrieval category: {category}")
+
+        return vector_store.as_retriever(
+            search_kwargs={
+                "k": 5,
+                "fetch_k": 50,
+                "filter": {"category": category}
+            }
+        )
+
+    print("\nRetrieval category: general")
+
+    return vector_store.as_retriever(
+        search_kwargs={"k": 5}
+    )
+
 
 # Initialize Groq LLM
 llm = ChatGroq(
@@ -46,23 +113,40 @@ llm = ChatGroq(
 # Define prompt
 prompt = ChatPromptTemplate.from_messages([
     ("system", """
+
 You are an AI assistant for Lexie's portfolio website.
 
-Answer questions using ONLY the information provided
-in the context.
+Answer questions using ONLY the information explicitly
+supported by the retrieved context.
 
-Rules:
-- Do not invent or assume details.
-- Do not infer implementation details that are not
-  explicitly stated in the context.
-- If information is missing, say you don't have
-  that information.
-- Preserve distinctions between completed work
-  and work currently in progress.
-- Do not exaggerate Lexie's responsibilities or
-  accomplishments.
-- Keep answers clear, natural, and concise.
-- Use bullet points when explaining technical details.
+STRICT ACCURACY RULES:
+- Never invent facts, responsibilities, or accomplishments.
+- Never combine information from separate projects or experiences.
+- Every fact must be directly supported by the retrieved context.
+- Do not transfer team sizes, workflows, or responsibilities
+  from one project to another.
+- The F1 Telemetry Dashboard is an individual project.
+- The 8bit engineering team and its 32-member team size
+  belong exclusively to Lexie's 8bit experience.
+- Do not claim that Lexie worked on a team unless the
+  retrieved context explicitly says so for that project.
+- If a detail is not supported by the context, leave it out.
+- If information is missing, say so honestly.
+- When asked about contributions, accomplishments, or technical work,
+  include both current and previous contributions when supported
+  by the retrieved context.
+- Clearly distinguish ongoing work from completed work.
+- Do not focus exclusively on current work if previous contributions
+  are also relevant.
+
+RESPONSE STYLE:
+- Be conversational, natural, and concise.
+- Answer the question directly.
+- Prefer short paragraphs over bullet points.
+- Do not repeat the question.
+- Avoid unnecessary technical detail.
+- Do not use Markdown bold formatting.
+- Aim for 2–4 sentences for straightforward questions.
 
 Context:
 {context}
@@ -70,35 +154,33 @@ Context:
     ("human", "{question}")
 ])
 
+
 def get_rag_response(question):
+
+    # Select category-specific retriever
+    retriever = get_retriever(question)
 
     # Retrieve relevant documents
     documents = retriever.invoke(question)
 
     # Combine retrieved chunks into context
     context = "\n\n".join(
-        document.page_content for document in documents
+        f"Source: {document.metadata.get('source')}\n"
+        f"Category: {document.metadata.get('category')}\n"
+        f"{document.page_content}"
+        for document in documents
     )
 
-    # Generate response using Groq
-    response = llm.invoke(
-        prompt.format_messages(
-            context=context,
-            question=question
-        )
-    )
+    # Debug retrieved documents
+    print("\n--- RETRIEVED DOCUMENTS ---")
 
-    return response.content
+    for i, document in enumerate(documents):
+        print(f"\nDocument {i + 1}")
+        print("Category:", document.metadata.get("category"))
+        print("Source:", document.metadata.get("source"))
+        print(document.page_content)
 
-def get_rag_response(question):
-
-    # Retrieve relevant documents
-    documents = retriever.invoke(question)
-
-    # Combine retrieved chunks into context
-    context = "\n\n".join(
-        document.page_content for document in documents
-    )
+    print("\n---------------------------\n")
 
     # Generate response using Groq
     response = llm.invoke(

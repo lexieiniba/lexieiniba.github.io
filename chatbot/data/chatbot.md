@@ -1,14 +1,9 @@
-
-# NLP Portfolio Chatbot
+# NLP Portfolio Assistant
 
 ## Overview
-An AI-powered chatbot designed to answer questions
-about Lexie's background, technical skills, projects,
-and software engineering experience.
+An AI-powered chatbot designed to answer questions about Lexie's background, technical skills, projects, and software engineering experience.
 
-The project began as an intent-classification chatbot
-and is being upgraded to a Retrieval-Augmented
-Generation (RAG) architecture.
+The project originally used intent classification with a PyTorch neural network and has since been upgraded to a Retrieval-Augmented Generation (RAG) architecture.
 
 ## Original NLP Architecture
 
@@ -25,27 +20,22 @@ Generation (RAG) architecture.
 - Trained for 1,000 epochs.
 - Achieved a training loss of 0.0504.
 
-### Backend
+### Original Backend and Frontend
 - Uses Flask to expose a REST API.
 - Accepts user messages through a POST endpoint.
 - Validates incoming requests.
-- Returns chatbot responses.
+- Returns predefined intent-based responses.
+- Uses HTML, CSS, and JavaScript for the interactive chat interface.
 
-### Frontend
-- Uses HTML, CSS, and JavaScript.
-- Sends user messages to the Flask backend.
-- Displays chatbot responses in an interactive interface.
+## Current RAG Architecture
 
-## Current RAG Architecture (In Development)
-
-The chatbot is being upgraded to use Retrieval-Augmented
-Generation instead of relying exclusively on predefined
-intent responses.
+The chatbot now uses Retrieval-Augmented Generation to retrieve relevant information from a personal knowledge base before generating answers.
 
 ### Document Processing
-- Uses PDF and Markdown documents as knowledge sources.
+- Uses a resume PDF and Markdown documents as knowledge sources.
 - Uses LangChain document loaders.
 - Splits documents into smaller text chunks.
+- Uses configurable chunk sizes and overlapping text to preserve context.
 
 ### Embeddings
 - Uses Hugging Face sentence-transformers.
@@ -54,24 +44,41 @@ intent responses.
 
 ### Vector Database
 - Uses FAISS to store and search document embeddings.
-- Retrieves the three most relevant chunks for a question.
+- Retrieves the five most relevant chunks for a question.
+- Preserves document metadata, including source information.
 
 ### Language Model
 - Uses Groq for LLM inference.
 - Uses the openai/gpt-oss-120b model.
-- Generates answers using retrieved document context.
+- Generates conversational answers using retrieved document context.
 
 ### Prompt Engineering
-- Instructs the model to answer using provided context.
-- Instructs the model not to invent personal information.
-- Returns an uncertainty response when information
-  is not available in the knowledge base.
+- Instructs the model to answer using retrieved context.
+- Prevents unsupported claims about Lexie's background and experience.
+- Distinguishes completed work from work currently in progress.
+- Encourages concise, conversational responses.
+
+### Flask Integration
+- Uses Flask to expose the RAG pipeline through a REST API.
+- Maintains the POST /predict endpoint.
+- Validates incoming JSON requests.
+- Passes user questions to the RAG pipeline.
+- Returns generated answers and optional navigation actions.
+
+### Frontend Integration
+- Uses JavaScript to send messages to the Flask backend.
+- Displays generated responses with a typing effect.
+- Supports project-card displays and contact links.
+- Supports navigation to relevant portfolio sections.
 
 ## Current Project Status
-- PDF ingestion implemented.
-- Hugging Face embeddings implemented.
+- Original intent-classification chatbot implemented.
+- PDF and Markdown ingestion implemented.
+- Hugging Face embeddings integrated.
 - FAISS vector store created and tested.
 - Retrieval tested with multiple questions.
 - Groq generation integrated and tested.
-- Flask integration and expanded knowledge base
-  are still in development.
+- Flask REST API integrated with the RAG pipeline.
+- Frontend connected to the RAG backend.
+- Navigation actions being integrated and tested.
+- Knowledge base continues to be refined.

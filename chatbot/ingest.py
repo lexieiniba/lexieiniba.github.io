@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
@@ -17,7 +16,7 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 # Knowledge sources
 PDF_FILES = [
-    DATA_DIR / "Lexie_Iniba_Resume_2026.pdf"
+    
 ]
 
 MARKDOWN_FILES = [
@@ -26,6 +25,7 @@ MARKDOWN_FILES = [
     DATA_DIR / "chatbot.md",
     DATA_DIR / "8bit_experience.md"
 ]
+
 
 
 def load_documents():
@@ -41,9 +41,21 @@ def load_documents():
         print(f"Loading PDF: {pdf_path.name}")
 
         loader = PyPDFLoader(str(pdf_path))
-        documents.extend(loader.load())
+        loaded_docs = loader.load()
+
+        for doc in loaded_docs:
+            doc.metadata["category"] = "resume"
+
+        documents.extend(loaded_docs)
 
     # Load Markdown documents
+    category_map = {
+        "profile.md": "profile",
+        "f1_dashboard.md": "f1",
+        "chatbot.md": "chatbot",
+        "8bit_experience.md": "8bit"
+    }
+
     for markdown_path in MARKDOWN_FILES:
         if not markdown_path.exists():
             raise FileNotFoundError(
@@ -57,11 +69,19 @@ def load_documents():
             encoding="utf-8"
         )
 
-        documents.extend(loader.load())
+        loaded_docs = loader.load()
+
+        category = category_map[markdown_path.name]
+
+        for doc in loaded_docs:
+            doc.metadata["category"] = category
+
+        documents.extend(loaded_docs)
 
     print(f"\nLoaded {len(documents)} document(s).")
 
     return documents
+
 
 
 def ingest_documents():

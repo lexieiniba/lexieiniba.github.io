@@ -5,8 +5,7 @@
 - University: University of Hawaiʻi at Mānoa
 - Degree: Bachelor of Science in Computer Engineering
 - Expected graduation: Spring 2029
-- GPA: 3.85
-- Academic recognition: Dean's List
+
 
 ## Technical Skills
 
