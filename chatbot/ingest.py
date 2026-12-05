@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from langchain_community.document_loaders import PyPDFLoader, TextLoader
+from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
@@ -15,10 +15,6 @@ VECTOR_STORE_PATH = BASE_DIR / "vectorStore" / "faiss_index"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 # Knowledge sources
-PDF_FILES = [
-    
-]
-
 MARKDOWN_FILES = [
     DATA_DIR / "profile.md",
     DATA_DIR / "f1_dashboard.md",
@@ -30,23 +26,6 @@ MARKDOWN_FILES = [
 
 def load_documents():
     documents = []
-
-    # Load PDF documents
-    for pdf_path in PDF_FILES:
-        if not pdf_path.exists():
-            raise FileNotFoundError(
-                f"PDF file not found: {pdf_path}"
-            )
-
-        print(f"Loading PDF: {pdf_path.name}")
-
-        loader = PyPDFLoader(str(pdf_path))
-        loaded_docs = loader.load()
-
-        for doc in loaded_docs:
-            doc.metadata["category"] = "resume"
-
-        documents.extend(loaded_docs)
 
     # Load Markdown documents
     category_map = {

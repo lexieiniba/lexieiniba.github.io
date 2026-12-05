@@ -22,19 +22,17 @@ window.addEventListener("scroll", updateGlowPosition, { passive: true });
 const navbar = document.querySelector(".nav-bar");
 const intro = document.querySelector("#intro");
 
-if (navbar && document.body.classList.contains("chat-page")) {
-    // Always show navbar on the chat page
-    navbar.classList.add("nav-visible");
-} else if (navbar && intro) {
-    const observer = new IntersectionObserver(([entry]) => {
-        navbar.classList.toggle("nav-visible", !entry.isIntersecting);
-    });
 
-    observer.observe(intro);
+if (navbar) {
+    if (document.body.classList.contains("chat-page")) {
+        navbar.classList.add("nav-visible");
+    } else if (intro) {
+        const observer = new IntersectionObserver(([entry]) => {
+            navbar.classList.toggle("nav-visible", !entry.isIntersecting);
+        });
 
-    window.addEventListener("scroll", () => {
-        navbar.classList.toggle("nav-visible", window.scrollY > 150);
-    }, { passive: true });
+        observer.observe(intro);
+    }
 }
 
 // stacked hero card animation
@@ -94,8 +92,6 @@ function requestHeroUpdate() {
         heroAnimationFrame = null;
     });
 }
-
-// project card scroll reveal animation
 
 // project card scroll reveal animation
 
@@ -174,7 +170,7 @@ const chatInput = document.getElementById("chat-input");
 const chatMessages = document.getElementById("chat-messages");
 const sendButton = document.getElementById("send-button");
 
-if (chatForm) {
+if (chatForm && chatInput && sendButton && chatMessages) {
     chatForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
@@ -220,8 +216,6 @@ if (chatForm) {
 
             const data = await response.json();
 
-            console.log("Full response:", JSON.stringify(data, null, 2));
-
             const typingIndicator = showTypingIndicator();
 
                 await new Promise(resolve => setTimeout(resolve, 600));
@@ -235,12 +229,20 @@ if (chatForm) {
                     "bot-message"
                 );
 
-            if (data.action) {
-                showProjectCard(data.action);
-            }
+            switch (data.action) {
+                case "projects":
+                    await showProjectCard(data.action);
+                    break;
 
-            if (data.links) {
-                addContactLinks(botMessage);
+                case "contact":
+                    addContactLinks(botMessage);
+                    break;
+
+                case "f1-project":
+                case "chatbot-project":
+                case "experience":
+                    navigateToSection(data.action);
+                    break;
             }
 
         } catch (error) {
@@ -383,6 +385,19 @@ async function showProjectCard(action) {
     }
 }
 
+// Navigate to portfolio sections
+function navigateToSection(action) {
+    const validSections = [
+        "f1-project",
+        "chatbot-project",
+        "experience"
+    ];
+
+    if (!validSections.includes(action)) return;
+
+    window.location.href = `index.html#${action}`;
+}
+
 
 
 
@@ -392,11 +407,6 @@ function addContactLinks(messageElement) {
     const navBar = document.createElement("span");
 
     navBar.classList.add("nav-bar");
-
-    navBar.style.display = "inline-flex";
-    navBar.style.alignItems = "center";
-    navBar.style.marginLeft = "10px";
-    navBar.style.verticalAlign = "middle";
 
     const linkContainer = document.createElement("div");
 

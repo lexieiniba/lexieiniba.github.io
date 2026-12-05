@@ -1,10 +1,16 @@
-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from rag import get_rag_response
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={
+    r"/predict": {
+        "origins": [
+            "https://lexieiniba.github.io",
+            "https://www.lexieiniba.github.io"
+        ]
+    }
+})
 
 
 def get_navigation_action(message):
@@ -23,7 +29,9 @@ def get_navigation_action(message):
             "f1 dashboard",
             "formula 1 dashboard",
             "tell me about your f1",
-            "f1 project"
+            "f1 project",
+            "formula 1 project",
+            "your formula 1 project"
         ],
         "chatbot-project": [
             "your chatbot",
@@ -85,4 +93,4 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

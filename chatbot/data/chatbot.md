@@ -32,7 +32,7 @@ The project originally used intent classification with a PyTorch neural network 
 The chatbot now uses Retrieval-Augmented Generation to retrieve relevant information from a personal knowledge base before generating answers.
 
 ### Document Processing
-- Uses a resume PDF and Markdown documents as knowledge sources.
+- Uses Markdown files as its knowledge sources.
 - Uses LangChain document loaders.
 - Splits documents into smaller text chunks.
 - Uses configurable chunk sizes and overlapping text to preserve context.
@@ -73,7 +73,7 @@ The chatbot now uses Retrieval-Augmented Generation to retrieve relevant informa
 
 ## Current Project Status
 - Original intent-classification chatbot implemented.
-- PDF and Markdown ingestion implemented.
+- Markdown ingestion implemented.
 - Hugging Face embeddings integrated.
 - FAISS vector store created and tested.
 - Retrieval tested with multiple questions.

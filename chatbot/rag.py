@@ -41,11 +41,10 @@ def get_category(question):
             "8bit",
             "eightbit",
             "acmmanoa",
-            "django smoke",
+            "django",
             "smoke test",
-            "node.js upgrade",
+            "node.js",
             "node js upgrade",
-            "dockerfile"
         ],
         "f1": [
             "f1",
@@ -63,16 +62,15 @@ def get_category(question):
             "nlp assistant"
         ],
         "profile": [
+            "about Lexie",
+            "who is Lexie",
+            "computer engineering",
+            "skills"
             "education",
-            "gpa",
             "degree",
             "university",
             "academic background"
         ],
-        "resume": [
-            "resume",
-            "cv"
-        ]
     }
 
     for category, keywords in category_keywords.items():
@@ -91,7 +89,6 @@ def get_retriever(question):
         return vector_store.as_retriever(
             search_kwargs={
                 "k": 5,
-                "fetch_k": 50,
                 "filter": {"category": category}
             }
         )
@@ -138,6 +135,10 @@ STRICT ACCURACY RULES:
 - Clearly distinguish ongoing work from completed work.
 - Do not focus exclusively on current work if previous contributions
   are also relevant.
+  - Only use information from the retrieved public portfolio knowledge base.
+- Never reveal private or excluded resume information.
+- Do not infer or disclose GPA, academic honors, or Dean's List status.
+- If asked about excluded information, politely say that it is not available.
 
 RESPONSE STYLE:
 - Be conversational, natural, and concise.
@@ -155,7 +156,33 @@ Context:
 ])
 
 
+def is_private_academic_question(question):
+    question = question.lower()
+
+    private_terms = [
+        "gpa",
+        "grade point average",
+        "grade-point average",
+        "dean's list",
+        "deans list",
+        "dean’s list",
+        "academic honors",
+        "academic awards",
+        "class rank",
+        "transcript"
+    ]
+
+    return any(term in question for term in private_terms)
+
+
 def get_rag_response(question):
+
+    # Block private academic information before retrieval
+    if is_private_academic_question(question):
+        return (
+            "I can share Lexie's public academic background, "
+            "but private academic records and honors aren't available."
+        )
 
     # Select category-specific retriever
     retriever = get_retriever(question)
@@ -172,7 +199,7 @@ def get_rag_response(question):
     )
 
     # Debug retrieved documents
-    print("\n--- RETRIEVED DOCUMENTS ---")
+    print("\nRETRIEVED DOCUMENTS:")
 
     for i, document in enumerate(documents):
         print(f"\nDocument {i + 1}")
@@ -180,7 +207,6 @@ def get_rag_response(question):
         print("Source:", document.metadata.get("source"))
         print(document.page_content)
 
-    print("\n---------------------------\n")
 
     # Generate response using Groq
     response = llm.invoke(
