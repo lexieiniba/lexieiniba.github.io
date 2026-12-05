@@ -6,7 +6,16 @@ dependencies = [
     "flask-cors",
     "gunicorn",
     "numpy",
-    "nltk"
+    "nltk",
+    "python-dotenv",
+    "langchain",
+    "langchain-community",
+    "langchain-core",
+    "langchain-huggingface",
+    "langchain-groq",
+    "langchain-text-splitters",
+    "sentence-transformers",
+    "faiss-cpu"
 ]
 
 [tool.vercel]

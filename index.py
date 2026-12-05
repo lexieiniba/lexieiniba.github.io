@@ -1,1 +1,1 @@
-from chatbot.app import apps
+from chatbot.app import app

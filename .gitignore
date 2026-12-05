@@ -9,3 +9,7 @@ __pycache__/
 .pytest_cache/
 .env
 vectorStore/
+!chatbot/vectorStore/
+!chatbot/vectorStore/faiss_index/
+!chatbot/vectorStore/faiss_index/index.faiss
+!chatbot/vectorStore/faiss_index/index.pkl
