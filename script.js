@@ -243,6 +243,10 @@ if (chatForm && chatInput && sendButton && chatMessages) {
                 case "experience":
                     navigateToSection(data.action);
                     break;
+
+                case "genera_question":
+                default:
+                    break;
             }
 
         } catch (error) {
