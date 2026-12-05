@@ -125,7 +125,7 @@ main {
     justify-content: space-between;
     gap: 8px;
 
-    width: 100%;
+    width: auto;
     height: 58px;
     padding: 4px clamp(24px, 6vw, 100px);
 
@@ -1220,6 +1220,7 @@ main {
         left: 0;
         right: 0;
         gap: 3px;
+        width: auto;
         padding: 2px 8px;
     }
 
